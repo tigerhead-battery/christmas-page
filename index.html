@@ -8,20 +8,24 @@
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <title>Merry Christmas from Tiger Head</title>
   <link rel="preload" href="./assets/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/santa-tiger-mascot.webp" as="image">
+  <link rel="preload" href="./assets/mascot-santa.webp" as="image">
+  <script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message||e));});</script>
   <link rel="stylesheet" href="./src/styles.css">
+  <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./src/main.js" defer></script>
 </head>
 <body>
   <div class="winter-scene" id="scene" data-phase="arriving">
     <div class="sky-pattern" aria-hidden="true"></div>
     <div class="garland" id="garland" aria-hidden="true"></div>
-    <div class="snow" id="snow" aria-hidden="true"></div>
+    <div class="ornament ornament-red" aria-hidden="true"><i></i></div>
+    <div class="ornament ornament-gold" aria-hidden="true"><i></i></div>
+    <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
     <header class="topbar">
       <div class="season-tag"><span class="season-dot" aria-hidden="true"></span>A little Christmas magic</div>
       <div class="top-actions">
-        <button class="utility-button" id="soundToggle" type="button" aria-pressed="false">Sound off</button>
+        <button class="utility-button" id="soundToggle" type="button" aria-pressed="true">Sound on</button>
         <button class="utility-button replay-control" id="replayButton" type="button">Replay</button>
       </div>
     </header>
@@ -56,9 +60,9 @@
           <img class="product product-fan" src="./assets/handheld-fan.webp" alt="Tiger Head handheld fan" width="324" height="950">
           <img class="product product-red" src="./assets/red-battery.webp" alt="Tiger Head red 1.5 volt battery" width="523" height="950">
         </div>
-        <img class="mascot" id="mascot" src="./assets/santa-tiger-mascot.webp" alt="Tiger Head tiger mascot dressed as Santa" width="670" height="1050" aria-hidden="true">
+        <img class="mascot" id="mascot" src="./assets/mascot-santa.webp" alt="Tiger Head tiger mascot dressed as Santa" width="713" height="880" aria-hidden="true">
 
-        <div class="gift-drop">
+        <div class="gift-drop" style="opacity:0">
           <button class="gift-button" id="giftButton" type="button" aria-label="Open your Christmas gift">
             <span class="gift-lid" aria-hidden="true">
               <span class="gift-bow"><i></i><i></i><b></b></span>
@@ -69,8 +73,6 @@
         </div>
         <p class="gift-hint" id="giftHint"><span aria-hidden="true"></span>Tap the gift to open</p>
       </section>
-
-      <div class="confetti" id="confetti" aria-hidden="true"></div>
     </main>
 
     <div class="winter-ground" aria-hidden="true">

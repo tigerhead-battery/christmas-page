@@ -1,1 +1,13 @@
 ipython_*.png
+mascot-new.png
+mascot-preview.png
+mascot-check.png
+verify-*.png
+pages-settings.png
+live-site*.png
+.cdp-eval.js
+.cred-input
+.raw-cdp.mjs
+.headless-probe.mjs
+.cut-mascot.py
+.check-mascot.py
