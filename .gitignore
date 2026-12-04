@@ -11,3 +11,4 @@ live-site*.png
 .headless-probe.mjs
 .cut-mascot.py
 .check-mascot.py
+.zoom.py
