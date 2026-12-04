@@ -557,7 +557,7 @@ h1 span { color: var(--p-red); }
 .snowbank { position: absolute; left: -10%; width: 120%; background: var(--p-snow); }
 .snowbank-back { bottom: -18vh; height: 37vh; border-radius: 48% 52% 0 0 / 22% 26% 0 0; transform: rotate(-2deg); opacity: 0.75; }
 .snowbank-front { bottom: -24vh; height: 38vh; border-radius: 52% 48% 0 0 / 18% 22% 0 0; transform: rotate(2deg); }
-.forest { position: absolute; z-index: 5; bottom: 7vh; width: 230px; height: 280px; pointer-events: none; }
+.forest { position: absolute; z-index: 5; bottom: 7vh; width: 310px; height: 370px; pointer-events: none; }
 .forest-left { left: 2.5%; }
 .forest-right { right: 2.5%; }
 .fir-tree { position: absolute; bottom: 0; width: 170px; height: 240px; }
@@ -600,10 +600,46 @@ h1 span { color: var(--p-red); }
     var(--p-teal);
 }
 .fir-tree b { position: absolute; z-index: 1; left: 50%; bottom: 0; width: 24px; height: 45px; border-radius: 8px; background: var(--p-brown); transform: translateX(-50%); }
-.tree-large { right: 0; }
-.tree-small { left: 0; bottom: -8px; transform: scale(0.68); transform-origin: 50% 100%; }
+.tree-large { right: 0; transform: scale(1.32); transform-origin: 50% 100%; }
+.tree-small { left: 0; bottom: -8px; transform: scale(0.92); transform-origin: 50% 100%; }
 .forest-right .tree-large { right: auto; left: 0; }
 .forest-right .tree-small { left: auto; right: 0; }
+
+/* Tree dressing: glowing star + baubles (injected by JS). */
+.deco-star {
+  position: absolute;
+  z-index: 6;
+  top: -13px;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  background: var(--p-yellow);
+  clip-path: polygon(50% 0, 63% 35%, 98% 35%, 70% 57%, 81% 91%, 50% 70%, 19% 91%, 30% 57%, 2% 35%, 37% 35%);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 6px rgba(247, 205, 103, 0.85));
+  animation: star-twinkle 2.4s ease-in-out infinite alternate;
+}
+.deco-ball {
+  position: absolute;
+  z-index: 6;
+  left: var(--deco-left);
+  top: var(--deco-top);
+  width: var(--deco-size);
+  height: var(--deco-size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7) 0 15%, transparent 17%), var(--deco-color);
+  box-shadow: 0 0 7px var(--deco-color);
+  transform: translate(-50%, -50%);
+  animation: deco-twinkle 2.8s var(--deco-delay) ease-in-out infinite alternate;
+}
+@keyframes star-twinkle {
+  from { transform: translateX(-50%) scale(0.93); filter: drop-shadow(0 0 4px rgba(247, 205, 103, 0.65)); }
+  to { transform: translateX(-50%) scale(1.07); filter: drop-shadow(0 0 13px rgba(247, 205, 103, 1)); }
+}
+@keyframes deco-twinkle {
+  from { opacity: 0.68; }
+  to { opacity: 1; }
+}
 
 @keyframes bow-breathe { 0%, 100% { transform: translateX(-50%) rotate(0) scale(1); } 50% { transform: translateX(-50%) rotate(3deg) scale(1.04); } }
 @keyframes lid-open {
@@ -650,8 +686,8 @@ h1 span { color: var(--p-red); }
   .mini-gift-two { right: 6%; bottom: 17%; }
   .mini-gift-three { display: none; }
   .forest { bottom: 5vh; transform: scale(0.65); }
-  .forest-left { left: -58px; transform-origin: left bottom; }
-  .forest-right { right: -58px; transform-origin: right bottom; }
+  .forest-left { left: -72px; transform-origin: left bottom; }
+  .forest-right { right: -72px; transform-origin: right bottom; }
   .garland { left: -8%; right: -8%; }
 }
 

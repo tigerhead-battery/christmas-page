@@ -33,7 +33,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Static DOM dressing: garland bulbs + celebration sparkles (cheap). *
+   * Static DOM dressing: garland, sparkles, tree star + baubles.       *
    * ------------------------------------------------------------------ */
   (function buildGarlandAndSparkles() {
     const bulbColors = ["#fc736d", "#f7cd67", "#19c8b9", "#f8a6b2"];
@@ -61,6 +61,31 @@
       sparkleFragment.appendChild(sparkle);
     }
     sparkles.appendChild(sparkleFragment);
+
+    // Dress each fir tree: glowing star on top + big twinkling baubles
+    // scattered inside the triangle silhouette.
+    const baubleColors = ["#fc736d", "#f7cd67", "#fffbe7", "#f8a6b2"];
+    document.querySelectorAll(".fir-tree").forEach((tree) => {
+      const star = document.createElement("u");
+      star.className = "deco-star";
+      tree.appendChild(star);
+      // NB: the foliage is clipped to the top triangle (i has clip-path),
+      // so the visible silhouette is 0-55% of the box height, 68% wide at base.
+      for (let i = 0; i < 7; i += 1) {
+        const yPercent = 13 + i * 5.4 + randomBetween(-1.8, 1.8);
+        const halfWidth = (yPercent / 55) * 30; // stay inside the clipped triangle
+        const side = i % 2 === 0 ? -1 : 1;
+        const xPercent = 50 + side * randomBetween(0.15, 0.72) * halfWidth;
+        const ball = document.createElement("u");
+        ball.className = "deco-ball";
+        ball.style.setProperty("--deco-left", `${xPercent.toFixed(1)}%`);
+        ball.style.setProperty("--deco-top", `${yPercent.toFixed(1)}%`);
+        ball.style.setProperty("--deco-size", `${randomBetween(11, 16).toFixed(0)}px`);
+        ball.style.setProperty("--deco-color", baubleColors[i % baubleColors.length]);
+        ball.style.setProperty("--deco-delay", `${randomBetween(-2.8, 0).toFixed(2)}s`);
+        tree.appendChild(ball);
+      }
+    });
   })();
 
   /* ------------------------------------------------------------------ *
