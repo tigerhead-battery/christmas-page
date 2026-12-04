@@ -96,12 +96,16 @@
 
     // Heap gift boxes under each forest: small back row, bigger front row.
     const pileColors = ["#fc736d", "#f7cd67", "#82d5bb", "#f8a6b2", "#e59266"];
+    const narrow = window.innerWidth < 500;
+    const pileCount = narrow ? 6 : 8;
     document.querySelectorAll(".forest").forEach((forest, forestIndex) => {
-      for (let i = 0; i < 8; i += 1) {
+      for (let i = 0; i < pileCount; i += 1) {
         const backRow = i < 3;
         const gift = document.createElement("u");
         gift.className = "pile-gift";
-        const size = backRow ? randomBetween(22, 30) : randomBetween(32, 46);
+        const size = narrow
+          ? (backRow ? randomBetween(20, 26) : randomBetween(26, 36))
+          : (backRow ? randomBetween(22, 30) : randomBetween(32, 46));
         gift.style.setProperty("--pile-size", `${size.toFixed(0)}px`);
         gift.style.setProperty("--pile-color", pileColors[(i + forestIndex) % pileColors.length]);
         gift.style.setProperty("--pile-rotate", `${randomBetween(-9, 9).toFixed(1)}deg`);
@@ -685,7 +689,7 @@
   }
 
   function setInitialStates() {
-    gsap.set(giftDrop, { xPercent: -50, y: -(window.innerHeight + 320), rotation: -13, opacity: 1 });
+    gsap.set(giftDrop, { xPercent: -50, y: -(window.innerHeight + 320), rotation: -13, opacity: 1, scale: 1 });
     gsap.set(giftButton, { transformOrigin: "50% 100%", scaleX: 1, scaleY: 1, rotation: 0 });
     gsap.set(mascot, { xPercent: -50, y: 320, scale: 0.3, rotation: -6, opacity: 0, transformOrigin: "50% 100%" });
     gsap.set(logoReveal, { xPercent: -50, y: 320, scale: 0.2, rotation: -8, opacity: 0 });
@@ -805,6 +809,9 @@
       .to(mascot, { y: 0, duration: 0.34, ease: "power1.in" }, 0.98)
       .to(mascot, { scaleY: 0.87, scaleX: 1.1, duration: 0.09, ease: "power1.in" }, 1.3)
       .to(mascot, { scaleY: 1, scaleX: 1, rotation: 0, duration: 0.85, ease: ELASTIC_SNAPPY }, 1.39);
+
+    // The empty box has done its job — it sinks away as the ensemble takes over.
+    tl.to(giftDrop, { opacity: 0, scale: 0.65, y: 46, duration: 0.5, ease: "power2.in" }, 1.15);
 
     // Products erupt from the box and settle into the display-stand cluster.
     const stageRect = document.querySelector(".gift-stage").getBoundingClientRect();
