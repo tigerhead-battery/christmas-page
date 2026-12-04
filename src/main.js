@@ -62,20 +62,27 @@
     }
     sparkles.appendChild(sparkleFragment);
 
-    // Dress each fir tree: glowing star on top + big twinkling baubles
-    // scattered inside the triangle silhouette.
+    // Dress each fir tree: glowing star on top + big twinkling baubles.
+    // The crown is three stacked sibling triangles (see .fir-tree CSS);
+    // the silhouette below follows those tiers exactly.
+    function foliageHalfWidth(yPercent) {
+      let half = 0;
+      if (yPercent <= 42) half = (yPercent / 42) * 26; // top tier
+      if (yPercent >= 20 && yPercent <= 68) half = Math.max(half, ((yPercent - 20) / 48) * 38); // mid tier
+      if (yPercent >= 42) half = Math.max(half, ((yPercent - 42) / 52) * 49); // bottom tier
+      return half;
+    }
     const baubleColors = ["#fc736d", "#f7cd67", "#fffbe7", "#f8a6b2"];
+    const baubleSlots = [10, 18, 26, 34, 44, 55, 66, 77, 87];
     document.querySelectorAll(".fir-tree").forEach((tree) => {
       const star = document.createElement("u");
       star.className = "deco-star";
       tree.appendChild(star);
-      // NB: the foliage is clipped to the top triangle (i has clip-path),
-      // so the visible silhouette is 0-55% of the box height, 68% wide at base.
-      for (let i = 0; i < 7; i += 1) {
-        const yPercent = 13 + i * 5.4 + randomBetween(-1.8, 1.8);
-        const halfWidth = (yPercent / 55) * 30; // stay inside the clipped triangle
+      baubleSlots.forEach((slot, i) => {
+        const yPercent = slot + randomBetween(-2, 2);
+        const halfWidth = foliageHalfWidth(yPercent) * 0.72;
         const side = i % 2 === 0 ? -1 : 1;
-        const xPercent = 50 + side * randomBetween(0.15, 0.72) * halfWidth;
+        const xPercent = 50 + side * randomBetween(0.15, 1) * halfWidth;
         const ball = document.createElement("u");
         ball.className = "deco-ball";
         ball.style.setProperty("--deco-left", `${xPercent.toFixed(1)}%`);
@@ -84,6 +91,24 @@
         ball.style.setProperty("--deco-color", baubleColors[i % baubleColors.length]);
         ball.style.setProperty("--deco-delay", `${randomBetween(-2.8, 0).toFixed(2)}s`);
         tree.appendChild(ball);
+      });
+    });
+
+    // Heap gift boxes under each forest: small back row, bigger front row.
+    const pileColors = ["#fc736d", "#f7cd67", "#82d5bb", "#f8a6b2", "#e59266"];
+    document.querySelectorAll(".forest").forEach((forest, forestIndex) => {
+      for (let i = 0; i < 8; i += 1) {
+        const backRow = i < 3;
+        const gift = document.createElement("u");
+        gift.className = "pile-gift";
+        const size = backRow ? randomBetween(22, 30) : randomBetween(32, 46);
+        gift.style.setProperty("--pile-size", `${size.toFixed(0)}px`);
+        gift.style.setProperty("--pile-color", pileColors[(i + forestIndex) % pileColors.length]);
+        gift.style.setProperty("--pile-rotate", `${randomBetween(-9, 9).toFixed(1)}deg`);
+        gift.style.left = `${(7 + (i % 5) * 19 + randomBetween(-4, 4)).toFixed(1)}%`;
+        gift.style.bottom = backRow ? `${randomBetween(18, 32).toFixed(0)}px` : `${randomBetween(-4, 10).toFixed(0)}px`;
+        gift.style.zIndex = backRow ? "7" : "8";
+        forest.appendChild(gift);
       }
     });
   })();

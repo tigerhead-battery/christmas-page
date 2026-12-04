@@ -557,53 +557,72 @@ h1 span { color: var(--p-red); }
 .snowbank { position: absolute; left: -10%; width: 120%; background: var(--p-snow); }
 .snowbank-back { bottom: -18vh; height: 37vh; border-radius: 48% 52% 0 0 / 22% 26% 0 0; transform: rotate(-2deg); opacity: 0.75; }
 .snowbank-front { bottom: -24vh; height: 38vh; border-radius: 52% 48% 0 0 / 18% 22% 0 0; transform: rotate(2deg); }
-.forest { position: absolute; z-index: 5; bottom: 7vh; width: 310px; height: 370px; pointer-events: none; }
-.forest-left { left: 2.5%; }
-.forest-right { right: 2.5%; }
+.forest { position: absolute; z-index: 5; bottom: 6vh; width: 400px; height: 400px; pointer-events: none; }
+.forest-left { left: 1.5%; }
+.forest-right { right: 1.5%; }
 .fir-tree { position: absolute; bottom: 0; width: 170px; height: 240px; }
-.fir-tree i, .fir-tree i::before, .fir-tree i::after {
+/* Three sibling tier triangles — no parent clip-path, so tiers render fully
+   and the foliage runs all the way down to meet the trunk. */
+.fir-tree i {
   position: absolute;
   left: 50%;
   display: block;
-  content: "";
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   transform: translateX(-50%);
 }
-.fir-tree i {
+.fir-tree i:nth-child(1) { z-index: 1; top: 0; width: 56%; height: 42%; background: var(--p-teal); }
+.fir-tree i:nth-child(2) { z-index: 2; top: 20%; width: 80%; height: 48%; background: var(--p-teal-dark); }
+.fir-tree i:nth-child(3) {
   z-index: 3;
-  top: 0;
-  width: 68%;
-  height: 55%;
+  top: 42%;
+  width: 104%;
+  height: 52%;
   background:
-    radial-gradient(circle at 50% 43%, var(--p-yellow) 0 4px, transparent 5px),
-    radial-gradient(circle at 32% 73%, var(--p-red) 0 4px, transparent 5px),
-    radial-gradient(circle at 68% 77%, var(--p-snow) 0 4px, transparent 5px),
+    radial-gradient(circle at 30% 68%, var(--p-yellow) 0 4px, transparent 5px),
+    radial-gradient(circle at 72% 74%, var(--p-red) 0 4px, transparent 5px),
     var(--p-teal);
 }
-.fir-tree i::before {
-  top: 62px;
-  width: 138%;
-  height: 115px;
-  background:
-    radial-gradient(circle at 30% 65%, var(--p-yellow) 0 4px, transparent 5px),
-    radial-gradient(circle at 70% 65%, var(--p-red) 0 4px, transparent 5px),
-    var(--p-teal-dark);
-}
-.fir-tree i::after {
-  top: 118px;
-  width: 172%;
-  height: 118px;
-  background:
-    radial-gradient(circle at 22% 72%, var(--p-red) 0 5px, transparent 6px),
-    radial-gradient(circle at 77% 70%, var(--p-yellow) 0 5px, transparent 6px),
-    radial-gradient(circle at 52% 45%, var(--p-snow) 0 4px, transparent 5px),
-    var(--p-teal);
-}
-.fir-tree b { position: absolute; z-index: 1; left: 50%; bottom: 0; width: 24px; height: 45px; border-radius: 8px; background: var(--p-brown); transform: translateX(-50%); }
-.tree-large { right: 0; transform: scale(1.32); transform-origin: 50% 100%; }
-.tree-small { left: 0; bottom: -8px; transform: scale(0.92); transform-origin: 50% 100%; }
-.forest-right .tree-large { right: auto; left: 0; }
+/* Trunk tucks under the bottom tier: crown and trunk are connected. */
+.fir-tree b { position: absolute; z-index: 1; left: 50%; bottom: 0; width: 16%; height: 14%; border-radius: 6px; background: var(--p-brown); transform: translateX(-50%); }
+.tree-large { right: 46px; transform: scale(1.55); transform-origin: 50% 100%; }
+.tree-mid { left: 108px; bottom: -5px; transform: scale(1.12); transform-origin: 50% 100%; }
+.tree-small { left: 0; bottom: -12px; transform: scale(0.78); transform-origin: 50% 100%; }
+.forest-right .tree-large { right: auto; left: 46px; }
+.forest-right .tree-mid { left: auto; right: 108px; }
 .forest-right .tree-small { left: auto; right: 0; }
+
+/* Gift piles heaped under the trees (injected by JS). */
+.pile-gift {
+  position: absolute;
+  width: var(--pile-size);
+  height: calc(var(--pile-size) * 0.82);
+  border: 2px solid rgba(121, 79, 39, 0.3);
+  border-radius: 7px 7px 11px 11px;
+  background: var(--pile-color);
+  box-shadow: 0 3px 5px rgba(121, 79, 39, 0.15);
+  transform: rotate(var(--pile-rotate));
+}
+.pile-gift::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -7px;
+  height: 9px;
+  border: 2px solid rgba(121, 79, 39, 0.25);
+  border-radius: 5px;
+  background: inherit;
+}
+.pile-gift::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  bottom: 0;
+  left: 50%;
+  width: 22%;
+  background: rgba(255, 251, 231, 0.9);
+  transform: translateX(-50%);
+}
 
 /* Tree dressing: glowing star + baubles (injected by JS). */
 .deco-star {
@@ -685,9 +704,9 @@ h1 span { color: var(--p-red); }
   .mini-gift-one { left: 6%; bottom: 13%; }
   .mini-gift-two { right: 6%; bottom: 17%; }
   .mini-gift-three { display: none; }
-  .forest { bottom: 5vh; transform: scale(0.65); }
-  .forest-left { left: -72px; transform-origin: left bottom; }
-  .forest-right { right: -72px; transform-origin: right bottom; }
+  .forest { bottom: 4vh; transform: scale(0.6); }
+  .forest-left { left: -118px; transform-origin: left bottom; }
+  .forest-right { right: -118px; transform-origin: right bottom; }
   .garland { left: -8%; right: -8%; }
 }
 
@@ -698,6 +717,9 @@ h1 span { color: var(--p-red); }
 }
 
 @media (max-height: 720px) and (min-width: 501px) {
+  .forest { transform: scale(0.8); }
+  .forest-left { transform-origin: left bottom; }
+  .forest-right { transform-origin: right bottom; }
   .intro-copy { top: 96px; }
   .intro-copy h1 { font-size: 46px; }
   .intro-note { margin-top: 10px; }
