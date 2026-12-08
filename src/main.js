@@ -780,6 +780,33 @@
     scheduleNext();
   }
 
+  // Products stay alive after the reveal: each floats with its own rhythm,
+  // like the whole stand is gently levitating.
+  function startProductIdle() {
+    products.forEach((product, index) => {
+      const bob = gsap.to(product, {
+        y: -(5 + (index % 3) * 2.5),
+        duration: randomBetween(1.8, 2.6),
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut",
+        delay: randomBetween(0, 1.4),
+      });
+      const baseTilt = parseFloat(getComputedStyle(product).getPropertyValue("--product-tilt")) || 0;
+      const sway = gsap.fromTo(product,
+        { rotation: baseTilt - 1.1 },
+        {
+          rotation: baseTilt + 1.1,
+          duration: randomBetween(2.4, 3.4),
+          yoyo: true,
+          repeat: -1,
+          ease: "sine.inOut",
+          delay: randomBetween(0, 1.4),
+        });
+      idleTweens.push(bob, sway);
+    });
+  }
+
   function openGift() {
     if (!beginOpen()) return;
     killIdle();
@@ -835,6 +862,7 @@
     tl.add(() => {
       markRevealed();
       startMascotIdle();
+      startProductIdle();
     }, 1.7);
   }
 

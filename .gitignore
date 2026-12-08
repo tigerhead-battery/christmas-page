@@ -15,3 +15,8 @@ live-site*.png
 .eval-9223.mjs
 .sweep.mjs
 sweep-*.jpg
+check-*.png
+HW电池.png
+储能电池.png
+.process-products.py
+.process-storage.py
