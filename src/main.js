@@ -22,6 +22,15 @@
   const garland = document.getElementById("garland");
   const fxCanvas = document.getElementById("fxCanvas");
   const products = Array.from(document.querySelectorAll(".product"));
+  // Wrap each product in a transform layer: showcase moves animate the
+  // wrapper while float/sway animate the img — no property fights.
+  const productWraps = products.map((img) => {
+    const wrap = document.createElement("div");
+    wrap.className = "product-wrap";
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+    return wrap;
+  });
   const miniGifts = Array.from(document.querySelectorAll(".mini-gift"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hasGsap = typeof window.gsap !== "undefined";
@@ -670,7 +679,7 @@
   let arriveTl = null;
   let openTl = null;
   let idleTweens = [];
-  let idleCall = null;
+  let idleCalls = [];
 
   // Debug/verification handle (used by automated checks; harmless in production).
   window.__xmas = {
@@ -682,10 +691,8 @@
   function killIdle() {
     idleTweens.forEach((t) => t.kill());
     idleTweens = [];
-    if (idleCall) {
-      idleCall.kill();
-      idleCall = null;
-    }
+    idleCalls.forEach((c) => c.kill());
+    idleCalls = [];
   }
 
   function setInitialStates() {
@@ -695,6 +702,7 @@
     gsap.set(logoReveal, { xPercent: -50, y: 320, scale: 0.2, rotation: -8, opacity: 0 });
     gsap.set(finalCopy, { xPercent: -50, y: 16, opacity: 0 });
     gsap.set(products, { y: 190, scale: 0.15, rotation: 0, opacity: 0, transformOrigin: "50% 100%" });
+    gsap.set(productWraps, { y: 0, scale: 1 });
     miniGifts.forEach((mini, index) => {
       gsap.set(mini, { y: -(window.innerHeight + 120), scale: MINI_FINALS[index].scale, rotation: MINI_FINALS[index].rotation * 3, opacity: 1 });
     });
@@ -772,16 +780,17 @@
 
     const acts = [mascotHop, () => mascotLean(1), () => mascotLean(-1)];
     function scheduleNext() {
-      idleCall = gsap.delayedCall(randomBetween(3.2, 5.8), () => {
+      const call = gsap.delayedCall(randomBetween(3.2, 5.8), () => {
         acts[Math.floor(Math.random() * acts.length)]();
         scheduleNext();
       });
+      idleCalls.push(call);
     }
     scheduleNext();
   }
 
-  // Products stay alive after the reveal: each floats with its own rhythm,
-  // like the whole stand is gently levitating.
+  // Products stay alive after the reveal: float + sway per item, a random
+  // "showcase" lift every few seconds, and pointer hover lift on desktop.
   function startProductIdle() {
     products.forEach((product, index) => {
       const bob = gsap.to(product, {
@@ -805,6 +814,32 @@
         });
       idleTweens.push(bob, sway);
     });
+
+    // Random product takes a quick "look at me" hop on the wrapper layer.
+    function scheduleShowcase() {
+      const call = gsap.delayedCall(randomBetween(4.5, 7.5), () => {
+        const wrap = productWraps[Math.floor(Math.random() * productWraps.length)];
+        gsap.timeline()
+          .to(wrap, { y: -16, scale: 1.12, duration: 0.32, ease: "back.out(2.1)" })
+          .to(wrap, { y: 0, scale: 1, duration: 0.8, ease: ELASTIC_SOFT });
+        scheduleShowcase();
+      });
+      idleCalls.push(call);
+    }
+    scheduleShowcase();
+
+    // Pointer hover lift on devices with a fine pointer.
+    if (window.matchMedia("(pointer: fine)").matches) {
+      productWraps.forEach((wrap) => {
+        const img = wrap.firstChild;
+        img.addEventListener("pointerenter", () => {
+          gsap.to(wrap, { scale: 1.1, duration: 0.3, ease: "back.out(2)" });
+        });
+        img.addEventListener("pointerleave", () => {
+          gsap.to(wrap, { scale: 1, duration: 0.7, ease: ELASTIC_SOFT });
+        });
+      });
+    }
   }
 
   function openGift() {

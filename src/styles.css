@@ -811,10 +811,19 @@ h1 span { color: var(--p-red); }
   transform-origin: 50% 100%;
   filter: drop-shadow(0 9px 7px rgba(121, 79, 39, 0.17));
   will-change: transform, opacity;
+  pointer-events: auto;
+}
+/* Wrapper layer: showcase lift/scale (on wrapper) and float/sway (on img)
+   animate independently so they never fight over the same property. */
+.product-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
 }
 /* Display-stand cluster: six products gather tightly around the mascot. */
-.product-storage { left: calc(50% - 432px); bottom: 58px; height: 292px; --product-tilt: -4deg; }
-.product-auto { left: calc(50% - 330px); bottom: 40px; width: 195px; --product-tilt: -5deg; }
+.product-storage { left: calc(50% - 462px); bottom: 58px; height: 292px; --product-tilt: -4deg; }
+.product-auto { left: calc(50% - 345px); bottom: 40px; width: 235px; --product-tilt: -5deg; }
 .product-alkaline { left: calc(50% - 248px); bottom: 158px; height: 125px; --product-tilt: -6deg; }
 .product-hw { right: calc(50% - 252px); bottom: 158px; height: 132px; --product-tilt: 6deg; }
 .product-fan { right: calc(50% - 332px); bottom: 156px; height: 160px; --product-tilt: 5deg; }
@@ -824,8 +833,8 @@ h1 span { color: var(--p-red); }
   .forest { transform: scale(0.72); }
   .forest-left { left: -100px; transform-origin: left bottom; }
   .forest-right { right: -100px; transform-origin: right bottom; }
-  .product-storage { left: calc(50% - 352px); bottom: 52px; height: 238px; }
-  .product-auto { left: calc(50% - 272px); bottom: 38px; width: 164px; }
+  .product-storage { left: calc(50% - 362px); bottom: 52px; height: 238px; }
+  .product-auto { left: calc(50% - 282px); bottom: 38px; width: 190px; }
   .product-alkaline { left: calc(50% - 206px); bottom: 146px; height: 104px; }
   .product-hw { right: calc(50% - 208px); bottom: 146px; height: 108px; }
   .product-fan { right: calc(50% - 274px); bottom: 142px; height: 132px; }
@@ -833,8 +842,8 @@ h1 span { color: var(--p-red); }
 }
 
 @media (max-width: 700px) {
-  .product-storage { left: calc(50% - 150px); bottom: 42px; height: 152px; }
-  .product-auto { left: calc(50% - 118px); bottom: 36px; width: 92px; }
+  .product-storage { left: calc(50% - 160px); bottom: 42px; height: 152px; }
+  .product-auto { left: calc(50% - 122px); bottom: 36px; width: 112px; }
   .product-alkaline { left: calc(50% - 94px); bottom: 128px; height: 74px; }
   .product-hw { right: calc(50% - 96px); bottom: 126px; height: 80px; }
   .product-fan { right: calc(50% - 122px); bottom: 122px; height: 96px; }
@@ -842,8 +851,8 @@ h1 span { color: var(--p-red); }
 }
 
 @media (max-height: 720px) and (min-width: 501px) {
-  .product-storage { left: calc(50% - 332px); bottom: 44px; height: 205px; }
-  .product-auto { left: calc(50% - 264px); bottom: 36px; width: 148px; }
+  .product-storage { left: calc(50% - 342px); bottom: 44px; height: 205px; }
+  .product-auto { left: calc(50% - 267px); bottom: 36px; width: 175px; }
   .product-alkaline { left: calc(50% - 198px); bottom: 122px; height: 90px; }
   .product-hw { right: calc(50% - 200px); bottom: 122px; height: 94px; }
   .product-fan { right: calc(50% - 264px); bottom: 120px; height: 118px; }
