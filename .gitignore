@@ -16,7 +16,9 @@ live-site*.png
 .sweep.mjs
 sweep-*.jpg
 check-*.png
+图片素材备份/
 HW电池.png
 储能电池.png
 .process-products.py
 .process-storage.py
+.detect-storage.py`ndetect-storage.png`nzoom-*.png
