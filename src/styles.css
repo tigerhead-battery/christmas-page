@@ -701,9 +701,10 @@ h1 span { color: var(--p-red); }
   .mascot { height: clamp(205px, 28vh, 260px); bottom: 66px; }
   .gift-drop { width: 210px; }
   .burst-spin { width: 340px; }
-  .mini-gift-one { left: calc(50% - 122px); bottom: 4%; }
-  .mini-gift-two { right: calc(50% - 122px); bottom: 7%; }
+  .mini-gift-one { left: 14%; bottom: 0; }
+  .mini-gift-two { right: 14%; bottom: 0; }
   .mini-gift-three { display: none; }
+  .ornament { display: none; }
   .pile-gift { transform: rotate(var(--pile-rotate)) scale(0.72); }
   .forest { bottom: 4vh; transform: scale(0.6); }
   .forest-left { left: -118px; transform-origin: left bottom; }
