@@ -848,11 +848,14 @@ h1 span { color: var(--p-red); }
 }
 
 @media (max-width: 700px) {
-  .product-storage { left: calc(50% - 160px); bottom: 42px; height: 152px; }
-  .product-auto { left: calc(50% - 122px); bottom: 36px; width: 112px; }
-  .product-alkaline { left: calc(50% - 96px); bottom: 122px; height: 68px; }
-  .product-hw { right: calc(50% - 98px); bottom: 120px; height: 74px; }
-  .product-fan { right: calc(50% - 130px); bottom: 36px; height: 108px; }
+  /* Shelf layout: products form a front row in front of the mascot,
+     who stands behind the counter — nothing gets hidden. */
+  .product-ensemble { z-index: 8; }
+  .product-storage { left: calc(50% - 172px); bottom: 4px; height: 108px; }
+  .product-auto { left: calc(50% - 100px); bottom: 6px; width: 84px; }
+  .product-alkaline { left: calc(50% - 20px); bottom: 4px; height: 60px; }
+  .product-hw { left: calc(50% + 52px); right: auto; bottom: 4px; height: 66px; }
+  .product-fan { right: calc(50% - 145px); bottom: 4px; height: 94px; }
 }
 
 @media (max-height: 720px) and (min-width: 501px) {
