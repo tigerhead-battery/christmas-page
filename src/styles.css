@@ -826,8 +826,7 @@ h1 span { color: var(--p-red); }
 .product-auto { left: calc(50% - 345px); bottom: 40px; width: 235px; --product-tilt: -5deg; }
 .product-alkaline { left: calc(50% - 248px); bottom: 158px; height: 125px; --product-tilt: -6deg; }
 .product-hw { right: calc(50% - 252px); bottom: 158px; height: 132px; --product-tilt: 6deg; }
-.product-fan { right: calc(50% - 332px); bottom: 156px; height: 160px; --product-tilt: 5deg; }
-.product-red { right: calc(50% - 430px); bottom: 40px; height: 180px; --product-tilt: 4deg; }
+.product-fan { right: calc(50% - 348px); bottom: 44px; height: 175px; --product-tilt: 5deg; }
 
 @media (max-width: 1100px) and (min-width: 701px) {
   .forest { transform: scale(0.72); }
@@ -837,8 +836,7 @@ h1 span { color: var(--p-red); }
   .product-auto { left: calc(50% - 282px); bottom: 38px; width: 190px; }
   .product-alkaline { left: calc(50% - 206px); bottom: 146px; height: 104px; }
   .product-hw { right: calc(50% - 208px); bottom: 146px; height: 108px; }
-  .product-fan { right: calc(50% - 274px); bottom: 142px; height: 132px; }
-  .product-red { right: calc(50% - 354px); bottom: 36px; height: 150px; }
+  .product-fan { right: calc(50% - 288px); bottom: 40px; height: 148px; }
 }
 
 @media (max-width: 700px) {
@@ -846,8 +844,7 @@ h1 span { color: var(--p-red); }
   .product-auto { left: calc(50% - 122px); bottom: 36px; width: 112px; }
   .product-alkaline { left: calc(50% - 94px); bottom: 128px; height: 74px; }
   .product-hw { right: calc(50% - 96px); bottom: 126px; height: 80px; }
-  .product-fan { right: calc(50% - 122px); bottom: 122px; height: 96px; }
-  .product-red { right: calc(50% - 152px); bottom: 34px; height: 94px; }
+  .product-fan { right: calc(50% - 130px); bottom: 36px; height: 108px; }
 }
 
 @media (max-height: 720px) and (min-width: 501px) {
@@ -855,8 +852,7 @@ h1 span { color: var(--p-red); }
   .product-auto { left: calc(50% - 267px); bottom: 36px; width: 175px; }
   .product-alkaline { left: calc(50% - 198px); bottom: 122px; height: 90px; }
   .product-hw { right: calc(50% - 200px); bottom: 122px; height: 94px; }
-  .product-fan { right: calc(50% - 264px); bottom: 120px; height: 118px; }
-  .product-red { right: calc(50% - 334px); bottom: 34px; height: 130px; }
+  .product-fan { right: calc(50% - 270px); bottom: 38px; height: 132px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
