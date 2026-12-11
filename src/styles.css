@@ -168,6 +168,7 @@ img { display: block; max-width: 100%; }
 .intro-copy {
   z-index: 20;
   top: clamp(126px, 16vh, 166px);
+  top: clamp(126px, 16dvh, 166px);
   transition: opacity 0.25s var(--ease-island), transform 0.25s var(--ease-island);
 }
 .overline {
@@ -199,6 +200,7 @@ h1 span { color: var(--p-red); }
   position: absolute;
   z-index: 28;
   top: clamp(82px, 10vh, 104px);
+  top: clamp(82px, 10dvh, 104px);
   left: 50%;
   width: min(440px, 78vw);
   padding: 17px 46px;
@@ -221,6 +223,7 @@ h1 span { color: var(--p-red); }
 .final-copy {
   z-index: 24;
   top: clamp(196px, 22.5vh, 235px);
+  top: clamp(196px, 22.5dvh, 235px);
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -313,7 +316,9 @@ h1 span { color: var(--p-red); }
   left: 0;
   right: 0;
   bottom: clamp(52px, 6.5vh, 76px);
+  bottom: clamp(52px, 6.5dvh, 76px);
   height: clamp(330px, 49vh, 500px);
+  height: clamp(330px, 49dvh, 500px);
   pointer-events: none;
 }
 .gift-drop {
@@ -488,6 +493,7 @@ h1 span { color: var(--p-red); }
   bottom: 80px;
   width: auto;
   height: clamp(270px, calc(100vh - 545px), 430px);
+  height: clamp(270px, calc(100dvh - 545px), 430px);
   max-width: none;
   opacity: 0;
   transform-origin: 50% 100%;
@@ -539,6 +545,7 @@ h1 span { color: var(--p-red); }
   background: var(--mini-color);
   opacity: 0;
   transform: translateY(-110vh) rotate(var(--mini-rotate));
+  transform: translateY(-110dvh) rotate(var(--mini-rotate));
 }
 .mini-gift::before { content: ""; position: absolute; left: -5px; right: -5px; top: -8px; height: 14px; border: 2px solid rgba(121, 79, 39, 0.3); border-radius: 7px; background: var(--mini-color); }
 .mini-gift::after { content: ""; position: absolute; top: -8px; bottom: 0; left: 50%; width: 13px; background: var(--p-yellow); transform: translateX(-50%); }
@@ -553,11 +560,11 @@ h1 span { color: var(--p-red); }
 .winter-scene[data-phase="ready"] .mini-gift-two, .winter-scene[data-phase="opening"] .mini-gift-two, .winter-scene[data-phase="revealed"] .mini-gift-two { transform: scale(0.8) rotate(9deg); }
 .winter-scene[data-phase="ready"] .mini-gift-three, .winter-scene[data-phase="opening"] .mini-gift-three, .winter-scene[data-phase="revealed"] .mini-gift-three { transform: scale(0.65) rotate(5deg); }
 
-.winter-ground { position: absolute; z-index: 2; inset: auto 0 0; height: 30vh; pointer-events: none; }
+.winter-ground { position: absolute; z-index: 2; inset: auto 0 0; height: 30vh; height: 30dvh; pointer-events: none; }
 .snowbank { position: absolute; left: -10%; width: 120%; background: var(--p-snow); }
-.snowbank-back { bottom: -18vh; height: 37vh; border-radius: 48% 52% 0 0 / 22% 26% 0 0; transform: rotate(-2deg); opacity: 0.75; }
-.snowbank-front { bottom: -24vh; height: 38vh; border-radius: 52% 48% 0 0 / 18% 22% 0 0; transform: rotate(2deg); }
-.forest { position: absolute; z-index: 5; bottom: 6vh; width: 400px; height: 400px; pointer-events: none; }
+.snowbank-back { bottom: -18vh; bottom: -18dvh; height: 37vh; height: 37dvh; border-radius: 48% 52% 0 0 / 22% 26% 0 0; transform: rotate(-2deg); opacity: 0.75; }
+.snowbank-front { bottom: -24vh; bottom: -24dvh; height: 38vh; height: 38dvh; border-radius: 52% 48% 0 0 / 18% 22% 0 0; transform: rotate(2deg); }
+.forest { position: absolute; z-index: 5; bottom: 6vh; bottom: 6dvh; width: 400px; height: 400px; pointer-events: none; }
 .forest-left { left: 1.5%; }
 .forest-right { right: 1.5%; }
 .fir-tree { position: absolute; bottom: 0; width: 170px; height: 240px; }
@@ -697,8 +704,8 @@ h1 span { color: var(--p-red); }
   .final-copy h1 { font-size: clamp(44px, 12.5vw, 60px); }
   .final-copy > p:last-child { max-width: 355px; margin-top: 11px; font-size: 14px; line-height: 1.5; }
   .desktop-break { display: none; }
-  .gift-stage { bottom: max(44px, env(safe-area-inset-bottom)); height: clamp(330px, 47vh, 410px); }
-  .mascot { height: clamp(205px, 28vh, 260px); bottom: 66px; }
+  .gift-stage { bottom: max(44px, env(safe-area-inset-bottom)); height: clamp(330px, 47vh, 410px); height: clamp(330px, 47dvh, 410px); }
+  .mascot { height: clamp(205px, 28vh, 260px); height: clamp(205px, 28dvh, 260px); bottom: 66px; }
   .gift-drop { width: 210px; }
   .burst-spin { width: 340px; }
   .mini-gift-one { left: 14%; bottom: 0; }
@@ -706,7 +713,7 @@ h1 span { color: var(--p-red); }
   .mini-gift-three { display: none; }
   .ornament { display: none; }
   .pile-gift { transform: rotate(var(--pile-rotate)) scale(0.72); }
-  .forest { bottom: 4vh; transform: scale(0.6); }
+  .forest { bottom: 4vh; bottom: 4dvh; transform: scale(0.6); }
   .forest-left { left: -118px; transform-origin: left bottom; }
   .forest-right { right: -118px; transform-origin: right bottom; }
   .garland { left: -8%; right: -8%; }
