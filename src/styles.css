@@ -693,12 +693,12 @@ h1 span { color: var(--p-red); }
   h1 { font-size: clamp(39px, 11.5vw, 56px); line-height: 1.12; }
   .intro-note { margin-top: 13px; font-size: 15px; }
   .logo-reveal { top: 78px; width: min(340px, 86vw); padding: 13px 39px; }
-  .final-copy { top: 158px; padding: 0 18px; }
+  .final-copy { top: 188px; padding: 0 18px; }
   .final-copy h1 { font-size: clamp(44px, 12.5vw, 60px); }
   .final-copy > p:last-child { max-width: 355px; margin-top: 11px; font-size: 14px; line-height: 1.5; }
   .desktop-break { display: none; }
   .gift-stage { bottom: max(44px, env(safe-area-inset-bottom)); height: clamp(330px, 47vh, 410px); }
-  .mascot { height: clamp(235px, 33vh, 300px); }
+  .mascot { height: clamp(205px, 28vh, 260px); bottom: 66px; }
   .gift-drop { width: 210px; }
   .burst-spin { width: 340px; }
   .mini-gift-one { left: calc(50% - 122px); bottom: 4%; }
@@ -741,11 +741,11 @@ h1 span { color: var(--p-red); }
   .intro-copy h1 { font-size: 38px; }
   .intro-note { margin-top: 8px; font-size: 14px; }
   .logo-reveal { top: 64px; width: 300px; padding-top: 9px; padding-bottom: 9px; }
-  .final-copy { top: 152px; }
+  .final-copy { top: 156px; }
   .final-copy h1 { font-size: 42px; }
   .final-copy > p:last-child { margin-top: 7px; font-size: 13px; }
   .gift-stage { bottom: 30px; height: 310px; }
-  .mascot { height: 225px; bottom: 72px; }
+  .mascot { height: 195px; bottom: 60px; }
   .gift-drop { bottom: 38px; }
   .gift-hint { bottom: -3px; }
   .forest { opacity: 0.75; }
@@ -842,8 +842,8 @@ h1 span { color: var(--p-red); }
 @media (max-width: 700px) {
   .product-storage { left: calc(50% - 160px); bottom: 42px; height: 152px; }
   .product-auto { left: calc(50% - 122px); bottom: 36px; width: 112px; }
-  .product-alkaline { left: calc(50% - 94px); bottom: 128px; height: 74px; }
-  .product-hw { right: calc(50% - 96px); bottom: 126px; height: 80px; }
+  .product-alkaline { left: calc(50% - 96px); bottom: 122px; height: 68px; }
+  .product-hw { right: calc(50% - 98px); bottom: 120px; height: 74px; }
   .product-fan { right: calc(50% - 130px); bottom: 36px; height: 108px; }
 }
 
