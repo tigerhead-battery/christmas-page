@@ -852,15 +852,15 @@ h1 span { color: var(--p-red); }
 }
 
 @media (max-width: 700px) {
-  /* Shelf layout: real-world proportions — appliances big, dry cells small. */
+  /* Shelf layout: real-world proportions, balanced mass, no overlaps. */
   .product-ensemble { z-index: 8; }
-  .product-storage { left: calc(50% - 182px); bottom: 64px; height: 150px; }
-  .product-auto { left: calc(50% - 96px); bottom: 58px; width: 96px; }
-  .product-fufu { left: calc(50% - 108px); bottom: 4px; height: 92px; }
-  .product-9v { left: calc(50% + 42px); right: auto; bottom: 60px; height: 85px; }
-  .product-fan { right: calc(50% - 182px); bottom: 62px; height: 105px; }
-  .product-alkaline { left: calc(50% - 4px); bottom: 4px; height: 48px; }
-  .product-hw { left: calc(50% + 42px); right: auto; bottom: 4px; height: 50px; }
+  .product-storage { left: calc(50% - 176px); bottom: 62px; height: 120px; }
+  .product-fufu { left: calc(50% - 152px); bottom: 4px; height: 88px; }
+  .product-alkaline { left: calc(50% - 28px); bottom: 4px; height: 48px; }
+  .product-auto { left: calc(50% + 16px); bottom: 58px; width: 90px; }
+  .product-hw { left: calc(50% + 52px); right: auto; bottom: 4px; height: 50px; }
+  .product-9v { left: calc(50% + 74px); right: auto; bottom: 6px; height: 60px; }
+  .product-fan { right: calc(50% - 176px); bottom: 60px; height: 122px; }
 }
 
 @media (max-height: 720px) and (min-width: 501px) {
