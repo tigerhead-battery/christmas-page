@@ -833,6 +833,7 @@ h1 span { color: var(--p-red); }
 .product-storage { left: calc(50% - 462px); bottom: 58px; height: 292px; --product-tilt: -4deg; }
 .product-auto { left: calc(50% - 340px); bottom: 40px; width: 230px; --product-tilt: -5deg; }
 .product-alkaline { left: calc(50% - 240px); bottom: 158px; height: 125px; --product-tilt: -6deg; }
+.product-aa { left: calc(50% - 152px); bottom: 150px; height: 112px; --product-tilt: -7deg; }
 .product-fufu { right: calc(50% - 265px); bottom: 42px; height: 160px; --product-tilt: 3deg; }
 .product-hw { right: calc(50% - 326px); bottom: 150px; height: 118px; --product-tilt: 6deg; }
 .product-9v { right: calc(50% - 414px); bottom: 146px; height: 126px; --product-tilt: 4deg; }
@@ -845,6 +846,7 @@ h1 span { color: var(--p-red); }
   .product-storage { left: calc(50% - 372px); bottom: 52px; height: 232px; }
   .product-auto { left: calc(50% - 282px); bottom: 38px; width: 188px; }
   .product-alkaline { left: calc(50% - 196px); bottom: 146px; height: 102px; }
+  .product-aa { left: calc(50% - 128px); bottom: 142px; height: 92px; }
   .product-fufu { right: calc(50% - 214px); bottom: 40px; height: 132px; }
   .product-hw { right: calc(50% - 262px); bottom: 140px; height: 100px; }
   .product-9v { right: calc(50% - 332px); bottom: 134px; height: 106px; }
@@ -857,6 +859,7 @@ h1 span { color: var(--p-red); }
   .product-storage { left: calc(50% - 176px); bottom: 62px; height: 120px; }
   .product-fufu { left: calc(50% - 152px); bottom: 4px; height: 88px; }
   .product-alkaline { left: calc(50% - 28px); bottom: 4px; height: 48px; }
+  .product-aa { left: calc(50% + 12px); bottom: 4px; height: 46px; }
   .product-auto { left: calc(50% + 16px); bottom: 58px; width: 90px; }
   .product-hw { left: calc(50% + 52px); right: auto; bottom: 4px; height: 50px; }
   .product-9v { left: calc(50% + 74px); right: auto; bottom: 6px; height: 60px; }
@@ -867,6 +870,7 @@ h1 span { color: var(--p-red); }
   .product-storage { left: calc(50% - 346px); bottom: 44px; height: 200px; }
   .product-auto { left: calc(50% - 265px); bottom: 36px; width: 170px; }
   .product-alkaline { left: calc(50% - 185px); bottom: 122px; height: 88px; }
+  .product-aa { left: calc(50% - 122px); bottom: 118px; height: 80px; }
   .product-fufu { right: calc(50% - 200px); bottom: 36px; height: 115px; }
   .product-hw { right: calc(50% - 244px); bottom: 118px; height: 88px; }
   .product-9v { right: calc(50% - 306px); bottom: 110px; height: 94px; }
