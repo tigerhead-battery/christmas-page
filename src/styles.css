@@ -834,9 +834,9 @@ h1 span { color: var(--p-red); }
 .product-auto { left: calc(50% - 340px); bottom: 40px; width: 230px; --product-tilt: -5deg; }
 .product-alkaline { left: calc(50% - 240px); bottom: 158px; height: 125px; --product-tilt: -6deg; }
 .product-fufu { right: calc(50% - 265px); bottom: 42px; height: 160px; --product-tilt: 3deg; }
-.product-hw { right: calc(50% - 292px); bottom: 152px; height: 125px; --product-tilt: 6deg; }
-.product-9v { right: calc(50% - 350px); bottom: 146px; height: 132px; --product-tilt: 4deg; }
-.product-fan { right: calc(50% - 420px); bottom: 42px; height: 178px; --product-tilt: 5deg; }
+.product-hw { right: calc(50% - 326px); bottom: 150px; height: 118px; --product-tilt: 6deg; }
+.product-9v { right: calc(50% - 414px); bottom: 146px; height: 126px; --product-tilt: 4deg; }
+.product-fan { right: calc(50% - 462px); bottom: 42px; height: 172px; --product-tilt: 5deg; }
 
 @media (max-width: 1100px) and (min-width: 701px) {
   .forest { transform: scale(0.72); }
@@ -846,20 +846,20 @@ h1 span { color: var(--p-red); }
   .product-auto { left: calc(50% - 282px); bottom: 38px; width: 188px; }
   .product-alkaline { left: calc(50% - 196px); bottom: 146px; height: 102px; }
   .product-fufu { right: calc(50% - 214px); bottom: 40px; height: 132px; }
-  .product-hw { right: calc(50% - 236px); bottom: 142px; height: 102px; }
-  .product-9v { right: calc(50% - 282px); bottom: 134px; height: 108px; }
-  .product-fan { right: calc(50% - 342px); bottom: 38px; height: 146px; }
+  .product-hw { right: calc(50% - 262px); bottom: 140px; height: 100px; }
+  .product-9v { right: calc(50% - 332px); bottom: 134px; height: 106px; }
+  .product-fan { right: calc(50% - 372px); bottom: 38px; height: 142px; }
 }
 
 @media (max-width: 700px) {
   /* Shelf layout: real-world proportions — appliances big, dry cells small. */
   .product-ensemble { z-index: 8; }
   .product-storage { left: calc(50% - 182px); bottom: 64px; height: 150px; }
-  .product-fufu { left: calc(50% - 92px); bottom: 62px; height: 120px; }
+  .product-auto { left: calc(50% - 96px); bottom: 58px; width: 96px; }
+  .product-fufu { left: calc(50% - 108px); bottom: 4px; height: 92px; }
   .product-9v { left: calc(50% + 42px); right: auto; bottom: 60px; height: 85px; }
   .product-fan { right: calc(50% - 182px); bottom: 62px; height: 105px; }
-  .product-auto { left: calc(50% - 100px); bottom: 4px; width: 105px; }
-  .product-alkaline { left: calc(50% - 8px); bottom: 4px; height: 48px; }
+  .product-alkaline { left: calc(50% - 4px); bottom: 4px; height: 48px; }
   .product-hw { left: calc(50% + 42px); right: auto; bottom: 4px; height: 50px; }
 }
 
@@ -868,9 +868,9 @@ h1 span { color: var(--p-red); }
   .product-auto { left: calc(50% - 265px); bottom: 36px; width: 170px; }
   .product-alkaline { left: calc(50% - 185px); bottom: 122px; height: 88px; }
   .product-fufu { right: calc(50% - 200px); bottom: 36px; height: 115px; }
-  .product-hw { right: calc(50% - 226px); bottom: 118px; height: 90px; }
-  .product-9v { right: calc(50% - 268px); bottom: 110px; height: 96px; }
-  .product-fan { right: calc(50% - 330px); bottom: 36px; height: 128px; }
+  .product-hw { right: calc(50% - 244px); bottom: 118px; height: 88px; }
+  .product-9v { right: calc(50% - 306px); bottom: 110px; height: 94px; }
+  .product-fan { right: calc(50% - 352px); bottom: 36px; height: 126px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
