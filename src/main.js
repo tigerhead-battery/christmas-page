@@ -31,6 +31,10 @@
     wrap.appendChild(img);
     return wrap;
   });
+  // Decode product images up front so the reveal doesn't stall on first paint.
+  products.forEach((img) => {
+    if (img.decode) img.decode().catch(() => { /* best effort */ });
+  });
   const miniGifts = Array.from(document.querySelectorAll(".mini-gift"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hasGsap = typeof window.gsap !== "undefined";

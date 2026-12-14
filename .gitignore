@@ -27,6 +27,13 @@ zoom-*.png
 .replace-logo.py
 .debug-logo.py
 轻工集团logo.png
+fufu.png
+HW 9V电池.jpg
+.cut-fufu.py
+.process-9v.py
+.analyze-fufu.py
+.debug-fufu.py
+.check-alpha.py
 
 ribbon-onpage.png
 
