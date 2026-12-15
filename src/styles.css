@@ -830,12 +830,12 @@ h1 span { color: var(--p-red); }
   transform-origin: 50% 100%;
 }
 /* Display-stand cluster: eleven products, balanced left and right. */
-.product-pedestal { left: calc(50% - 548px); bottom: 62px; height: 300px; --product-tilt: -3deg; }
+.product-pedestal { left: calc(50% - 580px); bottom: 62px; height: 300px; --product-tilt: -3deg; }
 .product-storage { left: calc(50% - 462px); bottom: 58px; height: 292px; --product-tilt: -4deg; }
 .product-auto { left: calc(50% - 365px); bottom: 36px; width: 262px; --product-tilt: -5deg; }
 .product-alkaline { left: calc(50% - 272px); bottom: 158px; height: 125px; --product-tilt: -6deg; }
 .product-aa { left: calc(50% - 152px); bottom: 150px; height: 112px; --product-tilt: -7deg; }
-.product-clip { left: calc(50% - 330px); bottom: 200px; height: 132px; --product-tilt: -3deg; }
+.product-clip { right: calc(50% - 396px); left: auto; bottom: 278px; height: 128px; --product-tilt: -3deg; }
 .product-fufu { right: calc(50% - 265px); bottom: 42px; height: 160px; --product-tilt: 3deg; }
 .product-hw { right: calc(50% - 326px); bottom: 150px; height: 118px; --product-tilt: 6deg; }
 .product-9v { right: calc(50% - 400px); bottom: 146px; height: 122px; --product-tilt: 4deg; }
@@ -846,12 +846,12 @@ h1 span { color: var(--p-red); }
   .forest { transform: scale(0.72); }
   .forest-left { left: -100px; transform-origin: left bottom; }
   .forest-right { right: -100px; transform-origin: right bottom; }
-  .product-pedestal { left: calc(50% - 430px); bottom: 48px; height: 225px; }
+  .product-pedestal { left: calc(50% - 452px); bottom: 48px; height: 225px; }
   .product-storage { left: calc(50% - 372px); bottom: 52px; height: 232px; }
   .product-auto { left: calc(50% - 306px); bottom: 36px; width: 215px; }
   .product-alkaline { left: calc(50% - 220px); bottom: 146px; height: 102px; }
   .product-aa { left: calc(50% - 142px); bottom: 142px; height: 92px; }
-  .product-clip { left: calc(50% - 262px); bottom: 170px; height: 105px; }
+  .product-clip { right: calc(50% - 318px); left: auto; bottom: 240px; height: 100px; }
   .product-fufu { right: calc(50% - 214px); bottom: 40px; height: 132px; }
   .product-hw { right: calc(50% - 262px); bottom: 140px; height: 100px; }
   .product-9v { right: calc(50% - 322px); bottom: 134px; height: 100px; }
@@ -863,7 +863,7 @@ h1 span { color: var(--p-red); }
   /* Shelf layout: hand-level floats for the two appliances, real-world
      proportions, balanced mass, no overlaps. */
   .product-ensemble { z-index: 8; }
-  .product-pedestal { left: calc(50% - 166px); bottom: 166px; height: 138px; }
+  .product-pedestal { left: calc(50% - 172px); bottom: 162px; height: 162px; }
   .product-storage { left: calc(50% - 176px); bottom: 62px; height: 100px; }
   .product-fufu { left: calc(50% - 138px); bottom: 4px; height: 88px; }
   .product-alkaline { left: calc(50% - 28px); bottom: 4px; height: 48px; }
@@ -871,18 +871,18 @@ h1 span { color: var(--p-red); }
   .product-auto { left: calc(50% - 88px); bottom: 58px; width: 100px; }
   .product-hw { left: calc(50% + 52px); right: auto; bottom: 4px; height: 50px; }
   .product-9v { left: calc(50% + 74px); right: auto; bottom: 6px; height: 60px; }
-  .product-clip { right: calc(50% - 160px); left: auto; bottom: 165px; height: 84px; }
+  .product-clip { right: calc(50% - 160px); left: auto; bottom: 165px; height: 92px; }
   .product-fan { right: calc(50% - 176px); bottom: 62px; height: 100px; }
   .product-fan2 { left: calc(50% + 88px); bottom: 58px; height: 92px; }
 }
 
 @media (max-height: 720px) and (min-width: 501px) {
-  .product-pedestal { left: calc(50% - 415px); bottom: 40px; height: 200px; }
+  .product-pedestal { left: calc(50% - 432px); bottom: 40px; height: 200px; }
   .product-storage { left: calc(50% - 346px); bottom: 44px; height: 200px; }
   .product-auto { left: calc(50% - 275px); bottom: 36px; width: 195px; }
   .product-alkaline { left: calc(50% - 205px); bottom: 122px; height: 88px; }
   .product-aa { left: calc(50% - 134px); bottom: 118px; height: 80px; }
-  .product-clip { left: calc(50% - 235px); bottom: 150px; height: 92px; }
+  .product-clip { right: calc(50% - 296px); left: auto; bottom: 208px; height: 88px; }
   .product-fufu { right: calc(50% - 200px); bottom: 36px; height: 115px; }
   .product-hw { right: calc(50% - 244px); bottom: 118px; height: 88px; }
   .product-9v { right: calc(50% - 300px); bottom: 110px; height: 92px; }
